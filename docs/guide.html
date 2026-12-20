@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>NEET Biology Study Lab | Five Chapter Interactive Guide</title>
+<style>
+:root{
+ --bg:#080b10;--panel:#101721;--panel2:#151f2c;--panel3:#1b2938;--line:#293747;
+ --text:#eef4fa;--muted:#9aabba;--soft:#c4d2df;--cyan:#87d9e8;--blue:#9dbdff;
+ --green:#8be0b5;--amber:#f0ca79;--rose:#f3a3ae;--violet:#c4a9ff;
+ --shadow:0 20px 55px #0005;--radius:18px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+ radial-gradient(ellipse at 18% -10%,#1a3445 0,transparent 32%),
+ radial-gradient(ellipse at 100% 20%,#18243b 0,transparent 25%),var(--bg);
+ color:var(--text);font:15px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--text);background:#1a2633;border:1px solid var(--line);border-radius:11px;padding:9px 13px}
+button:hover{border-color:#6a9eb2;background:#203244}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.primary{background:linear-gradient(135deg,#a4e4ed,#91b8f2);color:#08121b;border:0;font-weight:800}
+button.ghost{background:transparent}
+button.small{font-size:12px;padding:6px 10px}
+input[type=range]{accent-color:var(--cyan);width:100%}
+input[type=number],input[type=text]{min-width:0;color:var(--text);background:#0c131c;border:1px solid var(--line);border-radius:9px;padding:9px}
+.wrap{max-width:1420px;margin:auto;padding:22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:850}
+h1{font-size:clamp(25px,4vw,42px);line-height:1.12;letter-spacing:-.035em;margin:5px 0 9px}
+h2{font-size:clamp(21px,3vw,29px);line-height:1.2;letter-spacing:-.025em;margin:0 0 9px}
+h3{font-size:18px;margin:0 0 8px}h4{font-size:14px;margin:0 0 6px;color:var(--soft)}
+p{margin:8px 0 12px}.muted{color:var(--muted)}.soft{color:var(--soft)}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:18px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#111a25,#0e151e);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero-copy{padding:27px}.hero-side{padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.hero p{max-width:800px;color:#c3cfda}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#101b26;border-radius:99px;padding:5px 10px;font-size:11px;color:#c5d4e1}
+.pill.good{border-color:#315c4a;color:var(--green)}.pill.warn{border-color:#665637;color:var(--amber)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.metric{background:#131f2b;border:1px solid #2a3c4c;border-radius:13px;padding:12px}
+.metric b{font-size:23px;display:block;line-height:1.2}.metric span{font-size:11px;color:var(--muted)}
+.progress{height:7px;background:#263342;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}
+.studybar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:18px 0 20px;padding:14px 18px}
+.studybar .grow{flex:1}.studybar strong{font-size:13px}
+.appgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:17px;align-items:start}
+.sidebar{position:sticky;top:12px;padding:13px}
+.navlabel{padding:10px 10px 5px;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:800}
+.chapter-nav{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:11px 10px;background:transparent;border:1px solid transparent;border-radius:12px;margin:3px 0}
+.chapter-nav .num{height:30px;width:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;color:var(--cyan);font-size:12px;font-weight:800;flex:0 0 auto}
+.chapter-nav .navtext{font-size:12px;line-height:1.25;font-weight:720}
+.chapter-nav .navsub{display:block;color:var(--muted);font-size:10px;font-weight:450;margin-top:3px}
+.chapter-nav.active{background:#1b2b3a;border-color:#456174}
+.side-links{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;gap:6px}
+.side-links a{font-size:12px;padding:6px 9px;color:var(--soft)}
+.main{min-width:0}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:11px;margin-bottom:13px}
+.search{flex:1;min-width:190px}
+.search input{width:100%;background:#0b121a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text)}
+.tabs{display:flex;gap:5px;flex-wrap:wrap}
+.tab{font-size:12px;padding:8px 11px;background:transparent}
+.tab.active{background:#26384a;border-color:#5a7891;color:white}
+.chapter-head{padding:22px;margin-bottom:13px;overflow:hidden;position:relative}
+.chapter-head:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-48px;top:-76px;background:radial-gradient(circle,#5ca5bb22,transparent 70%);pointer-events:none}
+.chapter-head p{max-width:820px;color:var(--soft)}
+.chapter-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:13px}
+.lesson-list{display:grid;gap:11px;min-width:0}
+.topic{padding:17px 18px;scroll-margin-top:20px}
+.topic-head{display:flex;gap:13px;align-items:flex-start;justify-content:space-between}
+.topic h3{margin-bottom:5px}
+.topic .lead{color:#b8c8d7;margin:5px 0 12px}
+.topic details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.topic summary{cursor:pointer;list-style:none;font-size:12px;color:var(--cyan);font-weight:800}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary:after{content:"＋";float:right}
+.topic details[open] summary:after{content:"−"}
+.topic ul,.topic ol{padding-left:20px;color:#d4dee8}
+.topic li{margin:5px 0}
+.exam-note{border-left:3px solid var(--amber);background:#211d15;padding:10px 12px;border-radius:0 10px 10px 0;color:#e5d4aa;font-size:12px;margin-top:12px}
+.checkrow{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:13px}
+.checkrow input{accent-color:var(--green);width:15px;height:15px}
+.aside{display:grid;gap:12px;align-content:start}
+.aside-card{padding:16px}
+.aside-card p{font-size:12px;color:var(--muted)}
+.model-stage{height:240px;border-radius:13px;background:radial-gradient(ellipse at 50% 48%,#233c4b,#0d141d 68%);border:1px solid #2e4655;position:relative;overflow:hidden;perspective:800px;display:grid;place-items:center;touch-action:pan-y}
+.model-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#6f9baa12 1px,transparent 1px),linear-gradient(90deg,#6f9baa12 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(transparent,#000,transparent)}
+.model3d{width:190px;height:170px;position:relative;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-24deg);transition:transform .18s ease-out;z-index:1}
+.model-caption{position:absolute;bottom:8px;left:10px;right:10px;text-align:center;color:#b4c4d0;font-size:10px;z-index:3}
+.model-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.model-controls button{font-size:10px;padding:6px 8px}
+.hotspots{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.hotspots button{font-size:10px;padding:5px 8px}
+.model-info{font-size:11px;color:var(--soft);min-height:35px;margin-top:8px}
+.model3d .label3d{position:absolute;font-size:10px;color:#e9f1f7;white-space:nowrap;text-shadow:0 1px 5px #000}
+.model3d .sphere{position:absolute;border-radius:50%;box-shadow:inset -8px -10px 15px #0006,0 4px 12px #0005}
+.tree-trunk{position:absolute;left:91px;top:28px;width:9px;height:118px;background:linear-gradient(90deg,#80573b,#d39b67,#593c30);transform:rotate(4deg);border-radius:8px;transform-origin:bottom}
+.tree-branch{position:absolute;width:8px;height:75px;background:linear-gradient(90deg,#875f43,#c18d5d);border-radius:9px;transform-origin:bottom}
+.leafball{position:absolute;width:50px;height:38px;border-radius:55% 45% 50% 50%;background:radial-gradient(circle at 30% 25%,#b9e6a0,#3f995d 65%,#1a5c3c);box-shadow:inset -7px -7px 10px #09351e99}
+.seedcoat{position:absolute;width:93px;height:65px;left:46px;top:70px;border-radius:50%;background:radial-gradient(ellipse at 30% 30%,#d6bd82,#88623b 68%,#4e372a);transform:rotate(-16deg);box-shadow:inset -10px -7px 16px #302013}
+.root3d{position:absolute;width:7px;background:linear-gradient(90deg,#e1d09c,#aa8852);border-radius:100%;transform-origin:top}
+.shoot3d{position:absolute;width:8px;height:65px;left:93px;top:8px;background:linear-gradient(90deg,#3d8b53,#a5d27c);border-radius:100% 100% 10% 10%;transform:rotate(-4deg)}
+.leaf3d{position:absolute;width:38px;height:19px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#c9ef92,#2d914e);box-shadow:inset -4px -3px 7px #13532c;transform:rotate(-25deg)}
+.mito-outer{position:absolute;left:18px;top:35px;width:155px;height:92px;border-radius:55% 45% 52% 48%;background:linear-gradient(135deg,#f1a36d,#9b4e52 50%,#5e344e);transform:rotate(-15deg);box-shadow:inset -8px -10px 18px #3c1c2b,0 12px 16px #0006}
+.mito-inner{position:absolute;left:31px;top:45px;width:129px;height:70px;border:7px solid #f5c18a;border-radius:55% 45% 52% 48%;transform:rotate(-15deg);background:#523e56;box-shadow:inset 0 0 12px #000}
+.crista{position:absolute;width:68px;height:15px;border:4px solid #efc28f;border-left:0;border-right:0;border-radius:50%;transform:rotate(16deg)}
+.helix-rail{position:absolute;left:85px;top:4px;width:5px;height:160px;background:#8bd7ed;transform:rotateY(0deg);border-radius:5px}
+.basepair{position:absolute;left:31px;width:130px;height:5px;border-radius:5px;transform-style:preserve-3d}
+.basepair:before,.basepair:after{content:"";position:absolute;width:45px;height:9px;border-radius:9px}
+.basepair:before{left:0;background:#83d8b0}.basepair:after{right:0;background:#e5bd7d}
+.plasmid-ring{position:absolute;left:35px;top:39px;width:115px;height:115px;border:12px solid #81b9ee;border-right-color:#d5a7ef;border-bottom-color:#86d8bc;border-radius:50%;box-shadow:inset 0 0 12px #0009,0 5px 12px #0006;transform:rotateX(64deg) rotateZ(-12deg)}
+.plant-stem{position:absolute;left:92px;top:10px;width:8px;height:140px;border-radius:50%;background:linear-gradient(90deg,#2b7848,#98d27b)}
+.boll{position:absolute;width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#deded6 52%,#929e9a);box-shadow:inset -5px -5px 8px #58645c}
+.pore-membrane{position:absolute;left:10px;top:72px;width:170px;height:46px;background:repeating-linear-gradient(0deg,#dba86d 0 7px,#724c45 8px 12px);border-radius:12px;transform:rotateX(55deg)}
+.pore-channel{position:absolute;left:88px;top:35px;width:30px;height:118px;border-radius:18px;background:linear-gradient(90deg,#61d7cb,#e2f2d5,#3d9caa);box-shadow:0 0 18px #68d8c888;transform:rotateX(-12deg)}
+/* shared learning elements */
+.callout{padding:12px 14px;border:1px solid #3d5b6d;background:#142331;border-radius:12px;margin:10px 0;color:#d5e5ed;font-size:12px}
+.callout strong{color:var(--cyan)}.warning{background:#251e12;border-color:#5e4b2b}.warning strong{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{background:#141f2b;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini p{font-size:12px;color:var(--muted);margin:4px 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12px}
+th{background:#182432;color:#b8cbd8;font-weight:800}td{color:#dce5ec}
+tr:last-child td{border-bottom:0}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#09121b;border:1px solid #294050;border-radius:10px;padding:12px;color:#b8e8f0;text-align:center;margin:8px 0;font-size:14px;overflow-x:auto}
+.calc{background:#101b26;border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}
+.calcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}
+.calc input{width:100%}.output{padding:10px;background:#0b151f;border-radius:10px;color:var(--green);font-weight:800;margin-top:10px;min-height:42px}
+.mapflow{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding:9px 0}
+.mapnode{min-width:125px;flex:1;background:#142331;border:1px solid #355064;border-radius:12px;padding:11px;font-size:11px;text-align:center}
+.mapnode b{display:block;color:var(--cyan);margin-bottom:3px}.arrow{align-self:center;color:#7d9cae;font-size:19px}
+.quiz{padding:17px}.quiz-q{font-size:15px;font-weight:700;margin:9px 0 12px}
+.quiz-options{display:grid;gap:7px}.quiz-option{width:100%;text-align:left;background:#141f2b;padding:10px 12px;font-size:12px}
+.quiz-option.correct{border-color:#4f9c75;background:#133126}.quiz-option.wrong{border-color:#a85c65;background:#301a22}
+.feedback{padding:10px;border-radius:10px;background:#111e28;margin-top:10px;font-size:12px;color:var(--soft)}
+.flashcard{min-height:130px;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(145deg,#1b3040,#121c29);border:1px solid #385268;border-radius:14px;cursor:pointer}
+.flashcard .front{font-weight:800;font-size:18px}.flashcard .back{color:#c4d4df}
+.resources{display:grid;gap:8px}.resource{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:11px;background:#141e29}
+.resource .resicon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#24384a;color:var(--cyan);flex:0 0 auto;font-size:11px;font-weight:900}
+.resource b{display:block;font-size:12px}.resource small{font-size:10px;color:var(--muted)}
+.topic-checks{display:grid;gap:8px}.topic-checks label{display:flex;gap:8px;font-size:12px;color:#cbd6df;align-items:flex-start}.topic-checks input{accent-color:var(--green);margin-top:3px}
+.hidden{display:none!important}
+.footer{margin:30px 0 15px;padding:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d7f1f2;color:#0a171d;padding:9px 13px;border-radius:99px;font-weight:800;font-size:11px;opacity:0;transition:.2s;pointer-events:none;z-index:100}
+.toast.show{opacity:1}
+@media(max-width:1050px){.content-grid{grid-template-columns:minmax(0,1fr) 270px}.appgrid{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:820px){.wrap{padding:12px}.hero{grid-template-columns:1fr}.appgrid{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.navlabel,.side-links{grid-column:1/-1}.content-grid{grid-template-columns:1fr}.aside{grid-template-columns:repeat(2,minmax(0,1fr))}.aside-card.model-card{grid-column:1/-1}.chapter-nav{padding:8px}.studybar{padding:12px}}
+@media(max-width:560px){.hero-copy{padding:19px}.hero-side{padding:16px}.metrics{grid-template-columns:repeat(3,1fr)}.metric{padding:9px}.metric b{font-size:20px}.sidebar{grid-template-columns:1fr 1fr}.chapter-nav .navtext{font-size:11px}.aside{grid-template-columns:1fr}.aside-card.model-card{grid-column:auto}.grid2{grid-template-columns:1fr}.calcgrid{grid-template-columns:1fr 1fr}.mapnode{min-width:110px}.toolbar{padding:9px}.chapter-head{padding:17px}.topic{padding:14px}.studybar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><div class="brand">NEET Biology · Interactive Study Lab</div><h1>Five chapters. One connected system.</h1><div class="muted">Explanations · 3D concept models · calculators · revision maps · self-tests</div></div>
+ <div class="pills"><span class="pill good">Offline study file</span><span class="pill">2026 syllabus scope</span></div>
+</header>
+
+<section class="hero">
+ <div class="panel hero-copy">
+  <div class="kicker">Your chapter workspace</div>
+  <h2>Understand the mechanism. Then remember the detail.</h2>
+  <p>This guide connects the five requested chapters through clear explanations, exam-focused comparisons, interactive visual models and short retrieval tests. Use the chapter menu to move through a topic, mark sections complete and revisit weak areas.</p>
+  <div class="pills"><span class="pill">Class XI · Plant physiology</span><span class="pill">Class XII · Evolution</span><span class="pill">Class XII · Biotechnology</span></div>
+  <div class="metrics">
+   <div class="metric"><b>5</b><span>Chapters</span></div>
+   <div class="metric"><b>25+</b><span>Core topic blocks</span></div>
+   <div class="metric"><b>25</b><span>Self-check MCQs</span></div>
+  </div>
+ </div>
+ <div class="panel hero-side">
+  <div>
+   <div class="kicker">Study progress</div>
+   <div style="display:flex;align-items:end;justify-content:space-between;gap:8px;margin:9px 0"><strong id="progressText" style="font-size:28px">0%</strong><span class="muted" style="font-size:11px">sections completed</span></div>
+   <div class="progress"><i id="globalProgress"></i></div>
+   <p class="muted" style="font-size:11px">Your checkmarks are saved in this browser on this device.</p>
+  </div>
+  <div class="callout"><strong>Study sequence</strong><br>Read → rotate the model → explain it from memory → solve the quick check → revisit the NCERT text.</div>
+ </div>
+</section>
+
+<div class="panel studybar">
+ <div class="grow"><strong>Find a concept across all five chapters</strong><div class="muted" style="font-size:11px">Search topics, definitions, examples and exam traps.</div></div>
+ <div class="search"><input id="globalSearch" type="search" placeholder="e.g. Hardy–Weinberg, ABA, RQ, PCR..."></div>
+ <button id="clearSearch" class="small ghost">Clear</button>
+</div>
+
+<div class="appgrid">
+ <nav class="panel sidebar" aria-label="Chapter navigation">
+  <div class="navlabel">Study chapters</div>
+  <button class="chapter-nav active" data-ch="evolution"><span class="num">01</span><span><span class="navtext">Evolution</span><span class="navsub">Variation · selection · population</span></span></button>
+  <button class="chapter-nav" data-ch="plant"><span class="num">02</span><span><span class="navtext">Plant Growth & Development</span><span class="navsub">Growth · differentiation · PGRs</span></span></button>
+  <button class="chapter-nav" data-ch="respiration"><span class="num">03</span><span><span class="navtext">Respiration in Plants</span><span class="navsub">Glycolysis · TCA · ETS · RQ</span></span></button>
+  <button class="chapter-nav" data-ch="principles"><span class="num">04</span><span><span class="navtext">Biotech: Principles & Processes</span><span class="navsub">Tools · vectors · rDNA workflow</span></span></button>
+  <button class="chapter-nav" data-ch="applications"><span class="num">05</span><span><span class="navtext">Biotech & Its Applications</span><span class="navsub">Bt · insulin · gene therapy</span></span></button>
+  <div class="side-links">
+   <div class="navlabel">Study tools</div>
+   <a href="#revision">↓ One-page revision maps</a>
+   <a href="#flashcards">↓ Flashcards</a>
+   <a href="#resources">↓ NCERT & official links</a>
+  </div>
+ </nav>
+
+ <main class="main">
+  <div class="panel toolbar">
+   <div class="tabs" id="viewTabs">
+    <button class="tab active" data-view="learn">Learn</button>
+    <button class="tab" data-view="map">Concept map</button>
+    <button class="tab" data-view="quiz">Quick test</button>
+    <button class="tab" data-view="recall">Recall cards</button>
+   </div>
+   <span style="flex:1"></span><span class="pill" id="chapterCount">0 / 0 done</span>
+  </div>
+  <section id="chapterHeader" class="panel chapter-head"></section>
+  <section id="learnView" class="content-grid">
+   <div class="lesson-list" id="lessonList"></div>
+   <aside class="aside">
+    <div class="panel aside-card model-card">
+     <div class="kicker">Interactive 3D build</div><h3 id="modelTitle">Evolutionary branching</h3>
+     <p>Drag the model to rotate it. Use the buttons to explore its structure. These are explanatory schematics, not atomic-scale reconstructions.</p>
+     <div class="model-stage" id="modelStage"><div class="model3d" id="model3d"></div><div class="model-caption" id="modelCaption">Schematic evolutionary tree</div></div>
+     <div class="model-controls"><button id="rotateLeft">↶ Rotate</button><button id="rotateRight">Rotate ↷</button><button id="resetModel">Reset view</button></div>
+     <div class="hotspots" id="hotspots"></div><div class="model-info" id="modelInfo">Choose a label to inspect the model.</div>
+    </div>
+    <div class="panel aside-card"><div class="kicker">Exam focus</div><h3>Remember the distinction</h3><div id="focusBox" class="callout">The highest-value questions often test a close distinction, not a long paragraph.</div></div>
+    <div class="panel aside-card"><div class="kicker">Completion</div><h3>This chapter</h3><div style="display:flex;justify-content:space-between"><b id="chapterPct">0%</b><span class="muted" id="chapterDone">0 sections</span></div><div class="progress" style="margin:8px 0"><i id="chapterProgress"></i></div><div class="topic-checks" id="chapterChecks"></div></div>
+   </aside>
+  </section>
+  <section id="mapView" class="panel topic hidden"></section>
+  <section id="quizView" class="panel quiz hidden"></section>
+  <section id="recallView" class="panel topic hidden"></section>
+ </main>
+</div>
+
+<section id="revision" class="panel topic" style="margin-top:20px">
+ <div class="kicker">Fast consolidation</div><h2>Five chapter revision maps</h2>
+ <p class="muted">A final pass to connect each chapter’s major mechanisms. Tap a chapter name to open its detailed notes above.</p>
+ <div class="tabs" id="revisionTabs"></div><div id="revisionMap" style="margin-top:14px"></div>
+</section>
+
+<section id="flashcards" class="panel topic" style="margin-top:14px">
+ <div class="kicker">Active recall</div><h2>Flashcards</h2><p class="muted">Try to answer aloud before revealing the back. You remember more by retrieving than by rereading the same paragraph twelve times.</p>
+ <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Reveal flashcard"><div><div class="kicker" id="flashChapter">Evolution</div><div class="front" id="flashFront">What does 2pq represent?</div><div class="back hidden" id="flashBack">The heterozygote frequency in Hardy–Weinberg equilibrium.</div><div class="muted" style="font-size:10px;margin-top:12px">Tap to reveal / hide</div></div></div>
+ <div class="model-controls"><button id="prevFlash">← Previous</button><span class="pill" id="flashCount">1 / 15</span><button id="nextFlash">Next →</button><button id="shuffleFlash">Shuffle</button></div>
+</section>
+
+<section id="resources" class="panel topic" style="margin-top:14px">
+ <div class="kicker">Primary sources</div><h2>NCERT and official syllabus links</h2>
+ <p class="muted">Use the current NCERT text as the final reference for exact examples, diagrams and wording. The 2027 syllabus should be checked again when NMC/NTA publishes it.</p>
+ <div class="resources">
+  <a class="resource" href="https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/" target="_blank" rel="noopener"><span class="resicon">NTA</span><span><b>Official NEET UG 2026 syllabus</b><small>Current verified published syllabus; use as the provisional 2027 boundary.</small></span></a>
+  <a class="resource" href="https://ncert.nic.in/textbook/pdf/lebo106.pdf" target="_blank" rel="noopener"><span class="resicon">XII</span><span><b>NCERT Class XII · Evolution</b><small>Chapter 6 · official PDF</small></span></a>
+  <a class="resource" href="https://ncert.nic.in/textbook/pdf/kebo112.pdf" target="_blank" rel="noopener"><span class="resicon">XI</span><span><b>NCERT Class XI · Respiration in Plants</b><small>Chapter 12 · official PDF</small></span></a>
+  <a class="resource" href="https://ncert.nic.in/textbook/pdf/kebo113.pdf" target="_blank" rel="noopener"><span class="resicon">XI</span><span><b>NCERT Class XI · Plant Growth and Development</b><small>Chapter 13 · official PDF</small></span></a>
+  <a class="resource" href="https://ncert.nic.in/textbook/pdf/lebo109.pdf" target="_blank" rel="noopener"><span class="resicon">XII</span><span><b>NCERT Class XII · Biotechnology: Principles and Processes</b><small>Chapter 9 · official PDF</small></span></a>
+  <a class="resource" href="https://ncert.nic.in/textbook/pdf/lebo110.pdf" target="_blank" rel="noopener"><span class="resicon">XII</span><span><b>NCERT Class XII · Biotechnology and Its Applications</b><small>Chapter 10 · official PDF</small></span></a>
+  <a class="resource" href="https://philoid.com/ncert/book/kebo1" target="_blank" rel="noopener"><span class="resicon">READ</span><span><b>NCERT Class XI Biology online index</b><small>Chapter reading and topic navigation.</small></span></a>
+  <a class="resource" href="https://philoid.com/ncert/book/lebo1" target="_blank" rel="noopener"><span class="resicon">READ</span><span><b>NCERT Class XII Biology online index</b><small>Chapter reading and topic navigation.</small></span></a>
+ </div>
+ <div class="callout warning"><strong>Scope note:</strong> This workspace follows the published NEET UG 2026 topic list. Plant photoperiodism and vernalisation appear in broader NCERT discussion but are not explicitly named in the listed 2026 Plant Growth and Development bullets; treat them as lower-priority NCERT enrichment unless the 2027 syllabus includes them.</div>
+</section>
+<footer class="footer">Built as an independent study aid. It is not an official NTA paper or a substitute for the NCERT textbook. Progress and quiz responses are stored locally in this browser. The 3D visuals are interactive educational schematics.</footer>
+</div>
+<div class="toast" id="toast">Saved</div>
+
+<script>
+const CHAPTERS = {
+evolution:{
+ title:"Evolution",unit:"Class XII · Unit 7: Genetics and Evolution",subtitle:"How populations change across generations: evidence, variation, selection, drift and common ancestry.",
+ description:"Treat evolution as a change in heritable characteristics or allele frequencies in populations over generations. The chapter connects the origin of life to evidence, mechanisms of evolution and the evolutionary history of humans.",
+ syllabus:"Origin of life; palaeontological, comparative-anatomical, embryological and molecular evidence; Darwin and modern synthetic theory; mutation, recombination, natural selection and its types; gene flow, genetic drift, Hardy–Weinberg principle; adaptive radiation; human evolution.",
+ focus:"Keep homologous vs analogous, natural selection vs genetic drift, and the Hardy–Weinberg assumptions separate. A population evolves; an individual does not evolve during its lifetime.",
+ topics:[
+  {id:"life-origin",title:"1. Origin of life and chemical evolution",lead:"The origin of life is explained as a sequence from non-living chemical substances to self-organising systems capable of replication and evolution.",body:`<p><b>Early Earth model:</b> The classical NCERT account describes a hot early Earth with a reducing atmosphere containing gases such as methane, ammonia, hydrogen and water vapour, with little or no free oxygen. Energy from sources such as lightning and UV radiation could drive chemical reactions.</p><p><b>Chemical evolution:</b> Simple inorganic molecules gave rise to small organic molecules, which could form larger molecules and eventually more organised systems. This is different from spontaneous generation, the idea that fully formed organisms appear directly from non-living matter under present-day conditions.</p><p><b>Oparin–Haldane proposal:</b> They proposed that life arose through gradual chemical evolution. The Miller–Urey experiment (1953) simulated a proposed early-Earth atmosphere using gases including methane, ammonia, hydrogen and water vapour, with electrical sparks as an energy source. Organic compounds, including amino acids, were obtained.</p>`,exam:"Miller–Urey supports the possibility of abiotic synthesis of organic molecules under simulated conditions. It did not create a living cell.",check:"Can you distinguish chemical evolution from biological evolution?"},
+  {id:"evidence",title:"2. Evidence for biological evolution",lead:"Different evidence sources independently reveal relationships among organisms and changes through geological time.",body:`<ul><li><b>Palaeontology:</b> fossils preserved in rocks provide a record of past life. In an undisturbed sedimentary sequence, deeper layers are generally older than upper layers.</li><li><b>Comparative anatomy:</b> homologous organs have a common basic structural plan and origin but may perform different functions. Example: forelimbs of humans, whales and bats. They support divergent evolution.</li><li><b>Analogous organs:</b> similar function but different origin and structural plan. Example: wings of birds and insects. They support convergent evolution.</li><li><b>Embryological evidence:</b> similarities in early developmental patterns can support common ancestry, although similarities should be interpreted carefully.</li><li><b>Molecular evidence:</b> similarities in DNA and protein sequences are used to infer evolutionary relationships. In general, more sequence similarity suggests a closer evolutionary relationship.</li></ul><p><b>Vestigial structures</b> are reduced remnants of structures that were more functional in ancestors. They can provide clues about evolutionary history.</p>`,exam:"Homology = common ancestry / divergent evolution. Analogy = similar function / convergent evolution. Do not identify an organ as homologous just because it performs the same function.",check:"Which comparison would you use to infer common ancestry: bat and whale forelimbs, or bird and insect wings?"},
+  {id:"darwin",title:"3. Darwin, natural selection and fitness",lead:"Natural selection changes a population when heritable variants differ in survival and reproductive success in a particular environment.",body:`<p>Populations show variation. Some variation is heritable. More offspring are produced than can all survive and reproduce, so individuals differ in reproductive success. Heritable variants that improve reproductive success in a specific environment tend to become more common across generations.</p><p><b>Fitness</b> in evolutionary biology means relative reproductive success, not simply physical strength, size or health. Selection acts on individuals' phenotypes, while evolution is observed as a change in the population across generations.</p><p><b>Example:</b> In industrial melanism, changes in environmental conditions altered which moth colour was better camouflaged from predators. The environment changed the selective advantage; it did not instruct an individual moth to change colour.</p><p><b>Antibiotic resistance:</b> resistant variants may already exist due to mutation. Antibiotic exposure selects for their survival and reproduction. It does not deliberately create the needed mutation.</p>`,exam:"Natural selection is not goal-directed. 'Need' does not produce a purposeful mutation. Selection acts on existing heritable variation.",check:"Why is 'survival of the fittest' not equivalent to 'survival of the strongest'?"},
+  {id:"selection",title:"4. Types of natural selection",lead:"The three common patterns describe how selection changes the distribution of a trait in a population.",body:`<div class="tablewrap"><table><tr><th>Pattern</th><th>Favoured phenotype</th><th>Typical result</th></tr><tr><td><b>Stabilising</b></td><td>Intermediate phenotype</td><td>Mean remains similar; extremes become less common.</td></tr><tr><td><b>Directional</b></td><td>One extreme</td><td>Population mean shifts towards that extreme.</td></tr><tr><td><b>Disruptive</b></td><td>Both extremes</td><td>Intermediate phenotype becomes less common; distribution may split.</td></tr></table></div><p>Read a graph by asking: which phenotype has the highest reproductive success, and what happens to the distribution after several generations?</p>`,exam:"Directional = one extreme. Stabilising = middle. Disruptive = both extremes. Questions often reverse these descriptions.",check:"If both small and large beaks are favoured over intermediate beaks, which pattern is shown?"},
+  {id:"mechanisms",title:"5. Modern synthetic theory: mutation, recombination, gene flow and drift",lead:"Evolutionary change can arise from new alleles, reshuffling of alleles, movement between populations, random sampling and selection.",body:`<ul><li><b>Mutation:</b> a heritable change in genetic material; it introduces new alleles.</li><li><b>Recombination:</b> crossing over and independent assortment reshuffle alleles into new combinations.</li><li><b>Gene flow:</b> migration of individuals or gametes transfers alleles between populations. It often makes populations more genetically similar.</li><li><b>Genetic drift:</b> random changes in allele frequency, especially strong in small populations. It is not driven by whether an allele is beneficial.</li><li><b>Founder effect:</b> a new population is established by a small sample of a larger population.</li><li><b>Bottleneck effect:</b> a population is drastically reduced by a chance event, leaving a small, unrepresentative sample.</li><li><b>Natural selection:</b> non-random differences in reproductive success change the frequency of heritable variants.</li></ul>`,exam:"Drift is random; selection is non-random with respect to reproductive success. Founder and bottleneck effects are forms of genetic drift.",check:"A disaster randomly leaves 12 survivors from a huge population. Founder effect or bottleneck effect?"},
+  {id:"hardy",title:"6. Hardy–Weinberg principle and calculations",lead:"In an ideal population, allele and genotype frequencies remain constant from generation to generation when evolutionary forces are absent.",body:`<p>For two alleles A and a, let <b>p</b> be the frequency of A and <b>q</b> the frequency of a.</p><div class="formula">p + q = 1</div><div class="formula">p² + 2pq + q² = 1</div><p>Here p² = AA, 2pq = Aa and q² = aa. If a recessive phenotype occurs in 9% of a population, q² = 0.09, so q = 0.3 and p = 0.7. Heterozygote frequency = 2pq = 0.42, or 42%.</p><p><b>Ideal assumptions:</b> very large population, random mating, no mutation, no migration/gene flow and no natural selection. The principle is a null model: departures suggest that one or more assumptions may not hold.</p><div class="calc"><h4>Hardy–Weinberg calculator</h4><p class="muted">Enter the recessive phenotype frequency (q²) as a decimal between 0 and 1.</p><label>Recessive phenotype frequency (q²)</label><input type="number" id="hwInput" min="0" max="1" step="0.01" value="0.09"><button class="small" id="hwCalc" style="margin-top:8px">Calculate frequencies</button><div class="output" id="hwOutput">p = 0.70 · q = 0.30 · AA = 0.49 · Aa = 0.42 · aa = 0.09</div></div>`,exam:"If q² is given, take the square root first to get q. Do not mistake q² for q. The carrier frequency is 2pq, not 2q.",check:"If q² = 0.04, what is the heterozygote frequency?"},
+  {id:"radiation-human",title:"7. Adaptive radiation and human evolution",lead:"Adaptive radiation is the diversification of a common ancestral stock into several species adapted to different ecological niches.",body:`<p><b>Adaptive radiation examples:</b> Darwin's finches on the Galápagos Islands and Australian marsupials are classic examples. Different environments and food sources favour different adaptations in descendants of a common ancestor.</p><p><b>Human evolution outline from the NCERT account:</b></p><ul><li><b>Dryopithecus and Ramapithecus:</b> early primate ancestors described in the fossil record; Dryopithecus was more ape-like and Ramapithecus more man-like in the historical account.</li><li><b>Australopithecines:</b> early hominins associated with upright walking.</li><li><b>Homo habilis:</b> early Homo; NCERT cites cranial capacity around 650–800 cm³.</li><li><b>Homo erectus:</b> NCERT cites about 900 cm³; associated with more advanced tool use and use of fire.</li><li><b>Neanderthals:</b> cranial capacity about 1,400 cm³; used tools and buried their dead.</li><li><b>Homo sapiens:</b> modern humans; art, culture and more complex social behaviour developed over time.</li></ul><p>Human evolution is branching, not a straight ladder in which every earlier species is the direct ancestor of the next.</p>`,exam:"Memorise the examples of adaptive radiation and the NCERT-linked cranial capacity figures, but do not turn human evolution into a simple linear chain.",check:"What makes Darwin's finches an example of adaptive radiation?"}
+ ],
+ map:["Origin of life","Evidence","Heritable variation","Selection / drift / gene flow","Allele frequencies change","Adaptation & diversification"],
+ quiz:[
+  ["A population has q² = 0.16. What is 2pq?",["0.16","0.24","0.48","0.64"],2,"q = 0.4 and p = 0.6. Thus 2pq = 2 × 0.6 × 0.4 = 0.48."],
+  ["Which pair is correctly matched?",["Bird and insect wings — homologous","Human and whale forelimbs — analogous","Homologous organs — divergent evolution","Analogous organs — common structural origin"],2,"Homologous structures share a basic structural origin and commonly illustrate divergent evolution."],
+  ["A small group colonises an island and carries unusual allele frequencies. This is:",["Gene flow","Founder effect","Stabilising selection","Mutation pressure"],1,"A small founding sample can have allele frequencies unlike the source population."],
+  ["Selection favours both extremes over the intermediate phenotype. This is:",["Directional","Stabilising","Disruptive","Artificial"],2,"Disruptive selection favours both extremes and acts against the intermediate phenotype."],
+  ["Which is a condition for Hardy–Weinberg equilibrium?",["Small population","Random mating","Strong selection","Frequent migration"],1,"Random mating and absence of mutation, migration and selection in a very large population are among the ideal assumptions."]
+ ],
+ flash:[["What does 2pq represent?","The heterozygote (Aa) frequency under Hardy–Weinberg equilibrium."],["What is genetic drift?","Random change in allele frequencies, especially influential in small populations."],["Homology indicates what?","Common structural origin / ancestry, often despite different functions."],["What is adaptive radiation?","Diversification from a common ancestor into species adapted to different ecological niches."],["What is fitness in evolution?","Relative reproductive success in a particular environment."]]
+},
+plant:{
+ title:"Plant Growth and Development",unit:"Class XI · Unit 4: Plant Physiology",subtitle:"From seed germination to growth patterns, cellular differentiation and chemical control by plant growth regulators.",
+ description:"Separate growth (a measurable, largely irreversible increase) from development (the broader sequence of growth, differentiation and maturation). Then connect each growth regulator to its signature effect.",
+ syllabus:"Seed germination; phases and rate of plant growth; conditions for growth; differentiation, dedifferentiation and redifferentiation; sequence of developmental processes in a plant cell; auxin, gibberellin, cytokinin, ethylene and ABA.",
+ focus:"The five plant growth regulators are tested through paired functions and opposite effects. Associate each with its strongest signature: auxin—apical dominance; GA—stem elongation/germination; cytokinin—cell division/delayed senescence; ethylene—fruit ripening; ABA—stress/dormancy.",
+ topics:[
+  {id:"growth-development",title:"1. Growth, development and seed germination",lead:"Growth is a quantitative increase; development includes the full pattern of changes that turns a cell or plant into a mature structure.",body:`<p><b>Plant growth</b> is a permanent and usually irreversible increase in size, mass, volume or cell number. It is measurable. <b>Development</b> includes growth, differentiation and maturation, and is influenced by both genetic and environmental factors.</p><p><b>Seed germination:</b> a viable, appropriately conditioned seed takes up water (imbibition), metabolic activity resumes, stored food reserves are mobilised, and the embryonic axis resumes growth. The radicle usually emerges first, followed by growth of the shoot system. Water, oxygen and a suitable temperature are central conditions; some seeds also require specific light or temperature cues.</p><p>Respiration supplies ATP for active processes during germination. Stored starch, lipids and proteins are mobilised to provide energy and building materials to the growing embryo.</p>`,exam:"Do not confuse imbibition (water uptake) with the whole germination process. Germination is a coordinated metabolic and developmental event.",check:"Why does a germinating seed need oxygen even before it has green leaves?"},
+  {id:"growth-phases",title:"2. Phases of growth and growth rates",lead:"A growing plant organ passes through zones or phases of cell division, elongation and maturation.",body:`<ul><li><b>Meristematic phase:</b> cells divide actively; they have dense cytoplasm, prominent nuclei, thin primary walls and little or no large central vacuole.</li><li><b>Elongation phase:</b> cells enlarge, vacuolation increases and new cell-wall material is deposited.</li><li><b>Maturation phase:</b> cells attain their final size and differentiate into specialised cell types.</li></ul><p><b>Arithmetic growth:</b> after one daughter cell continues dividing while the other differentiates, growth can be linear.</p><div class="formula">Lₜ = L₀ + r t</div><p><b>Geometric growth:</b> when both daughter cells retain the ability to divide, growth can be exponential under ideal conditions.</p><div class="formula">Wₜ = W₀ eʳᵗ</div><p><b>Sigmoid curve:</b> lag phase → rapid/log phase → stationary phase. In real plants, resources and environmental limits eventually slow growth.</p><p><b>Absolute growth rate</b> is increase per unit time. <b>Relative growth rate</b> is increase per unit time per unit initial size, allowing comparison between organisms or organs of different sizes.</p>`,exam:"Arithmetic = linear; geometric = exponential; a sigmoid curve has lag, log and stationary phases. Read the axes before identifying a growth graph.",check:"Which type of growth produces a J-shaped curve under ideal conditions?"},
+  {id:"conditions",title:"3. Conditions required for growth",lead:"Plant growth depends on internal genetic programming and external availability of resources and suitable environmental conditions.",body:`<p>Major conditions include <b>water</b> for cell expansion and metabolism, <b>oxygen</b> for aerobic respiration, <b>mineral nutrients</b> for synthesis and enzyme function, and a suitable <b>temperature</b> for biochemical reactions. Light influences photosynthesis and also acts as a developmental signal in plants.</p><p>Growth is not controlled by one factor alone. A shortage of a necessary resource can become limiting even when other factors are favourable.</p>`,exam:"A plant can have adequate light but still show poor growth if water, oxygen, minerals or temperature is limiting.",check:"Why can water shortage reduce cell elongation even if photosynthesis is still occurring?"},
+  {id:"differentiation",title:"4. Differentiation, dedifferentiation and redifferentiation",lead:"These terms describe changes in the developmental state and cell-division capacity of plant cells.",body:`<ul><li><b>Differentiation:</b> meristem-derived cells mature and acquire a specialised structure and function, often losing the capacity to divide.</li><li><b>Dedifferentiation:</b> mature living cells regain the capacity to divide under suitable conditions. Example: formation of interfascicular cambium and cork cambium.</li><li><b>Redifferentiation:</b> cells produced by a dedifferentiated tissue mature again and become specialised, losing the capacity to divide.</li></ul><p><b>Developmental plasticity:</b> plants can follow different developmental pathways depending on their stage of life or environmental conditions. Heterophylly is a visible example: differently shaped leaves can develop on the same plant under different conditions or at different stages.</p>`,exam:"Dedifferentiation = regain division. Redifferentiation = become specialised again. The prefix is the clue, but learn the sequence.",check:"If mature parenchyma cells form a new cambium, which process occurred?"},
+  {id:"auxin-ga",title:"5. Auxin and gibberellin",lead:"Auxin is strongly associated with cell elongation and apical dominance; gibberellin with stem elongation, bolting and germination.",body:`<div class="tablewrap"><table><tr><th>Auxin</th><th>Gibberellin (GA)</th></tr><tr><td>Promotes cell elongation in shoots.</td><td>Promotes stem and internode elongation.</td></tr><tr><td>Maintains apical dominance: auxin from the shoot apex suppresses lateral bud growth.</td><td>Can induce bolting in rosette plants such as cabbage and beet.</td></tr><tr><td>Promotes adventitious root formation in suitable contexts; can induce parthenocarpy.</td><td>Promotes seed germination by stimulating reserve mobilisation, including α-amylase production in cereal grains.</td></tr><tr><td>Synthetic auxin 2,4-D is used selectively against many broad-leaved weeds.</td><td>Can overcome genetic dwarfism in some plants and increase fruit size in some crops.</td></tr></table></div><p><b>Apical dominance:</b> when the terminal bud is intact, lateral buds are suppressed. Removing the shoot apex often releases lateral buds to grow.</p>`,exam:"2,4-D is an auxin-type herbicide. Bolting is a classic gibberellin response. Don't assign bolting to cytokinin.",check:"Which regulator is used to promote bolting in rosette plants?"},
+  {id:"cytokinin-ethylene-aba",title:"6. Cytokinin, ethylene and ABA",lead:"These three regulators are often tested by matching their signature effects to a named biological response.",body:`<div class="tablewrap"><table><tr><th>Regulator</th><th>Signature effects</th><th>Recall cue</th></tr><tr><td><b>Cytokinin</b></td><td>Promotes cell division; supports lateral bud growth; helps nutrient mobilisation; delays leaf senescence.</td><td>Cell division + stay green</td></tr><tr><td><b>Ethylene</b></td><td>Gaseous regulator; promotes fruit ripening, senescence and abscission; can promote female flowers in cucumber; produces the seedling triple response.</td><td>Ripening + shedding</td></tr><tr><td><b>ABA</b></td><td>Promotes stomatal closure during water stress; supports seed dormancy and stress tolerance; generally acts as a growth inhibitor.</td><td>Stress + dormancy</td></tr></table></div><p><b>ABA and GA often act antagonistically:</b> ABA favours dormancy, while GA promotes germination and reserve mobilisation.</p><p><b>Ethylene triple response:</b> seedlings show reduced elongation, increased radial swelling and a change in direction of growth that helps them navigate obstacles.</p>`,exam:"Cytokinin delays senescence; ethylene promotes senescence and fruit ripening; ABA closes stomata and promotes dormancy. These are frequent near-miss options.",check:"A plant under water stress closes its stomata. Which regulator is most directly involved?"},
+  {id:"pgr-integration",title:"7. Plant growth regulators: integrated comparison",lead:"A single table is faster for final revision than trying to remember five disconnected paragraphs.",body:`<div class="tablewrap"><table><tr><th>PGR</th><th>Growth tendency</th><th>High-yield NCERT association</th></tr><tr><td>Auxin</td><td>Promoting in many contexts</td><td>Apical dominance, cell elongation, rooting, 2,4-D</td></tr><tr><td>Gibberellin</td><td>Promoting</td><td>Bolting, internode elongation, α-amylase and germination</td></tr><tr><td>Cytokinin</td><td>Promoting</td><td>Cell division, nutrient mobilisation, delayed senescence</td></tr><tr><td>Ethylene</td><td>Often associated with maturation / senescence responses</td><td>Fruit ripening, abscission, female flowers in cucumber</td></tr><tr><td>ABA</td><td>Generally inhibitory / stress protective</td><td>Stomatal closure, dormancy, stress tolerance</td></tr></table></div><p>Plant regulators interact. A response is often the result of the balance among regulators rather than the action of one molecule in isolation.</p><div class="callout warning"><strong>Syllabus boundary:</strong> the published 2026 NEET list explicitly names seed germination, growth, differentiation and the five regulators. Photoperiodism and vernalisation are broader NCERT material but are not explicitly listed in those 2026 bullets.</div>`,exam:"Make one flashcard for each hormone with its unique cue. If two hormones seem plausible, identify the most specific effect named in the question.",check:"Which hormone is gaseous and promotes fruit ripening?"}
+ ],
+ map:["Seed imbibition & germination","Meristematic division","Cell elongation","Maturation / differentiation","PGR control & environmental response"],
+ quiz:[
+  ["Which phase has actively dividing cells with dense cytoplasm and prominent nuclei?",["Elongation","Maturation","Meristematic","Senescence"],2,"Meristematic cells are actively dividing, with dense cytoplasm and prominent nuclei."],
+  ["A mature cell regains the ability to divide. This is:",["Differentiation","Dedifferentiation","Redifferentiation","Abscission"],1,"Dedifferentiation restores the capacity to divide in mature living cells."],
+  ["Which hormone promotes bolting in rosette plants?",["ABA","Ethylene","Gibberellin","Cytokinin"],2,"Gibberellins promote stem and internode elongation and can induce bolting."],
+  ["Which regulator delays leaf senescence?",["Cytokinin","Ethylene","ABA","2,4-D"],0,"Cytokinins delay senescence and promote nutrient mobilisation."],
+  ["Stomatal closure during water stress is associated with:",["Auxin","ABA","Gibberellin","Cytokinin"],1,"ABA is a key stress hormone and promotes stomatal closure."]
+ ],
+ flash:[["Define arithmetic growth.","A linear increase where one daughter cell continues dividing while the other differentiates; Lₜ = L₀ + rt."],["Define relative growth rate.","Increase in growth per unit time per unit initial size."],["What is apical dominance?","Suppression of lateral bud growth by the shoot apex, associated with auxin."],["What does gibberellin do in cereal germination?","Stimulates α-amylase production and mobilisation of stored reserves."],["What is the ABA–GA relationship?","ABA promotes dormancy; GA promotes germination and reserve mobilisation."]]
+},
+respiration:{
+ title:"Respiration in Plants",unit:"Class XI · Unit 4: Plant Physiology",subtitle:"Follow carbon from glucose to CO₂, electrons to oxygen, and proton movement to ATP synthesis.",
+ description:"Cellular respiration is an oxidative pathway that releases usable energy from respiratory substrates. Learn the location and products of each stage, then solve ATP and respiratory quotient questions.",
+ syllabus:"Exchange of gases; glycolysis; anaerobic fermentation; TCA cycle; aerobic electron transport system; ATP yield; amphibolic pathways; respiratory quotient.",
+ focus:"For every stage, memorise four things: location, input, output and energy carrier. RQ questions are ratios, not ATP questions.",
+ topics:[
+  {id:"gas-exchange",title:"1. Gas exchange in plants",lead:"Plants do not have a specialised respiratory organ system; gases move largely by diffusion through air spaces and natural openings.",body:`<p>Respiration occurs in all living plant cells, not only green cells. Leaves exchange gases mainly through stomata, woody stems through lenticels and roots through air spaces in the soil and tissues. There is no separate respiratory pigment system like haemoglobin in plants.</p><p>Oxygen diffuses into cells and carbon dioxide diffuses out according to concentration gradients. Photosynthesis and respiration can occur in the same green cell during daylight, so the net gas exchange observed depends on the relative rates of the two processes.</p>`,exam:"Respiration occurs day and night. Photosynthesis requires light. Do not say plants respire only at night.",check:"Which structures help woody stems exchange gases?"},
+  {id:"glycolysis",title:"2. Glycolysis (EMP pathway)",lead:"Glycolysis occurs in the cytoplasm and converts one six-carbon glucose molecule into two three-carbon pyruvate molecules.",body:`<p>Glucose is phosphorylated and rearranged through a sequence of enzyme-catalysed reactions. ATP is invested early; ATP is produced later by substrate-level phosphorylation. NAD⁺ accepts electrons and is reduced to NADH.</p><div class="formula">Glucose → 2 pyruvate + 2 ATP (net) + 2 NADH</div><p><b>Net yield per glucose:</b> 2 pyruvate, 2 ATP and 2 NADH. Four ATP are formed, but two ATP are consumed, giving a net gain of two ATP.</p><p>Glycolysis does not directly require oxygen. Its NADH must be reoxidised to NAD⁺ for glycolysis to continue.</p>`,exam:"Gross ATP produced = 4; ATP used = 2; net ATP = 2. Do not report 4 ATP as the net gain.",check:"What is the net ATP gain from glycolysis per glucose?"},
+  {id:"fermentation",title:"3. Fermentation and anaerobic pathways",lead:"Fermentation allows glycolysis to continue without oxygen by regenerating NAD⁺ from NADH.",body:`<p><b>Alcoholic fermentation:</b> pyruvate is decarboxylated to acetaldehyde, releasing CO₂. Acetaldehyde is reduced to ethanol, reoxidising NADH to NAD⁺. Yeast is a familiar example.</p><p><b>Lactic acid fermentation:</b> pyruvate is reduced directly to lactate. No CO₂ is released in this step. It occurs in certain microorganisms and in animal muscle cells under conditions of insufficient oxygen supply.</p><p>Fermentation does not add ATP beyond the net ATP made in glycolysis. The pathway's key role is to regenerate NAD⁺.</p>`,exam:"Alcoholic fermentation releases CO₂; lactic acid fermentation does not. Both allow glycolysis to continue by regenerating NAD⁺.",check:"Which fermentation pathway releases carbon dioxide?"},
+  {id:"link-tca",title:"4. Link reaction and TCA cycle",lead:"In aerobic respiration, pyruvate is oxidatively decarboxylated to acetyl-CoA, which enters the cyclic TCA pathway in the mitochondrial matrix.",body:`<p><b>Link reaction:</b> each pyruvate forms acetyl-CoA, CO₂ and NADH. Per glucose, two pyruvate molecules yield two acetyl-CoA, two CO₂ and two NADH.</p><p><b>TCA cycle:</b> acetyl-CoA combines with oxaloacetate to form citrate. Through a series of reactions, citrate is processed and oxaloacetate is regenerated.</p><div class="tablewrap"><table><tr><th>Yield</th><th>Per acetyl-CoA</th><th>Per glucose (2 acetyl-CoA)</th></tr><tr><td>NADH</td><td>3</td><td>6</td></tr><tr><td>FADH₂</td><td>1</td><td>2</td></tr><tr><td>ATP/GTP equivalent</td><td>1</td><td>2</td></tr><tr><td>CO₂</td><td>2</td><td>4</td></tr></table></div><p>The two decarboxylation steps are isocitrate → α-ketoglutarate and α-ketoglutarate → succinyl-CoA. Succinate → fumarate reduces FAD to FADH₂.</p>`,exam:"Keep 'per turn' and 'per glucose' separate. The TCA cycle turns twice per glucose because one glucose forms two acetyl-CoA.",check:"How many NADH are produced by two turns of the TCA cycle?"},
+  {id:"ets",title:"5. Electron transport system and chemiosmosis",lead:"Electrons carried by NADH and FADH₂ pass through carriers in the inner mitochondrial membrane; the released energy helps pump protons.",body:`<p>NADH and FADH₂ donate electrons to the electron transport system (ETS) in the inner mitochondrial membrane. As electrons pass through carriers, energy is used to pump H⁺ from the matrix to the intermembrane space. This establishes an electrochemical proton gradient.</p><p><b>Oxygen is the final electron acceptor.</b> It accepts electrons and protons to form water. Without oxygen, the chain cannot continue to pass electrons normally.</p><p><b>ATP synthase:</b> the F₀ portion forms a membrane proton channel. H⁺ flows back to the matrix through F₀, driving conformational changes in the F₁ catalytic portion, which synthesises ATP from ADP and inorganic phosphate.</p><p>This coupling of electron transport, proton-gradient formation and ATP synthesis is oxidative phosphorylation.</p>`,exam:"F₀ = proton channel; F₁ = catalytic head. Oxygen is final electron acceptor. Protons move back into the matrix through ATP synthase.",check:"Which ATP synthase component forms the proton channel?"},
+  {id:"energy",title:"6. Energy accounting and ATP yield",lead:"ATP yield questions require you to distinguish substrate-level phosphorylation from oxidative phosphorylation.",body:`<p><b>Substrate-level phosphorylation</b> forms ATP directly in an enzyme-catalysed reaction. It occurs in glycolysis and at the succinyl-CoA → succinate step of the TCA cycle.</p><p>The traditional textbook accounting uses 3 ATP per NADH and 2 ATP per FADH₂ to calculate a theoretical maximum of <b>38 ATP per glucose</b> in the classical scheme. Actual ATP yield can be lower because transfer of reducing equivalents, membrane transport and other cellular costs affect the net result.</p><div class="callout warning"><strong>Exam wording matters:</strong> when a question explicitly follows the traditional NCERT accounting table, use that scheme. Do not assume every cell always captures exactly 38 ATP from a glucose molecule.</div>`,exam:"Learn the textbook accounting convention and its assumptions. If a question supplies a P/O ratio or a specific ATP yield per carrier, use the values stated in that question.",check:"Name the two types of ATP-generating mechanisms in respiration."},
+  {id:"rq-amphibolic",title:"7. Respiratory quotient and amphibolic pathway",lead:"RQ compares CO₂ released with O₂ consumed. The respiratory pathway is amphibolic because its intermediates serve both breakdown and biosynthesis.",body:`<div class="formula">RQ = CO₂ evolved / O₂ consumed</div><div class="tablewrap"><table><tr><th>Substrate</th><th>Typical RQ</th><th>Reason</th></tr><tr><td>Carbohydrate</td><td>≈ 1</td><td>CO₂ released and O₂ consumed are approximately equal.</td></tr><tr><td>Fat</td><td>&lt; 1 (often ≈ 0.7)</td><td>More oxygen is required relative to CO₂ released.</td></tr><tr><td>Organic acid</td><td>&gt; 1</td><td>Substrate already contains substantial oxygen.</td></tr></table></div><p><b>Amphibolic:</b> respiratory intermediates can be withdrawn for synthesis. For example, intermediates contribute to amino-acid synthesis, while fatty acids and glycerol enter respiration at different points. The pathway is both catabolic and anabolic.</p><div class="calc"><h4>Respiratory quotient calculator</h4><div class="calcgrid"><div><label>CO₂ evolved</label><input type="number" id="rqCO2" min="0" step="0.1" value="70"></div><div><label>O₂ consumed</label><input type="number" id="rqO2" min="0.1" step="0.1" value="100"></div><div style="align-self:end"><button id="rqCalc" class="small">Calculate RQ</button></div></div><div class="output" id="rqOutput">RQ = 0.70 · typical of fat oxidation</div></div>`,exam:"RQ is CO₂/O₂, not O₂/CO₂. A ratio of 0.7 is lower than 1 and is typical of fat oxidation.",check:"If 45 mL CO₂ is released and 90 mL O₂ is consumed, what is RQ?"}
+ ],
+ map:["Glucose (cytoplasm)","Glycolysis → pyruvate","Link reaction → acetyl-CoA","TCA cycle (matrix)","NADH / FADH₂ → ETS","H⁺ gradient → ATP synthase"],
+ quiz:[
+  ["Net ATP directly formed in glycolysis per glucose:",["2","4","6","8"],0,"Four ATP are generated but two are invested, so the net gain is 2 ATP."],
+  ["Final electron acceptor in aerobic respiration:",["NAD⁺","Pyruvate","Oxygen","FAD"],2,"Oxygen receives electrons and protons to form water."],
+  ["Per turn of TCA cycle, one acetyl-CoA produces:",["3 NADH, 1 FADH₂, 1 ATP/GTP, 2 CO₂","2 NADH, 2 FADH₂, 2 ATP","1 NADH, 3 FADH₂, 2 CO₂","4 NADH, 1 FADH₂, 0 CO₂"],0,"This is the standard yield per acetyl-CoA for one turn of the TCA cycle."],
+  ["An RQ of 0.7 is most typical of:",["Carbohydrate","Fat","Organic acid","Pure oxygen"],1,"Fat oxidation generally has RQ below 1, often around 0.7."],
+  ["The pathway is amphibolic because:",["It only breaks down glucose","Its intermediates serve catabolism and biosynthesis","It occurs only in leaves","It does not use enzymes"],1,"Respiratory intermediates can be used in both energy-releasing and biosynthetic pathways."]
+ ],
+ flash:[["Where does glycolysis occur?","In the cytoplasm."],["What is the final electron acceptor?","Molecular oxygen, which is reduced to water."],["What do F₀ and F₁ do?","F₀ forms the proton channel; F₁ contains catalytic sites for ATP synthesis."],["Write the RQ formula.","CO₂ evolved divided by O₂ consumed."],["Why is respiration amphibolic?","Intermediates are used both for breakdown and biosynthetic pathways."]]
+},
+principles:{
+ title:"Biotechnology: Principles and Processes",unit:"Class XII · Unit 9: Biotechnology",subtitle:"A gene becomes a useful product through a chain of molecular tools, vectors, host cells and controlled production.",
+ description:"Recombinant DNA technology is a workflow. Understand why each tool is needed and why the stages occur in a defined order, from DNA isolation to downstream processing.",
+ syllabus:"Genetic engineering (recombinant DNA technology): principles, tools and the main processes used to construct and express recombinant DNA.",
+ focus:"The most testable chains are restriction enzyme → sticky ends → ligase; vector components; host-cell competence; PCR cycle; bioreactor and downstream processing.",
+ topics:[
+  {id:"principles",title:"1. The two core principles of modern biotechnology",lead:"Modern biotechnology combines genetic engineering with the ability to grow engineered organisms or cells at useful scale.",body:`<p><b>Genetic engineering:</b> deliberate alteration of genetic material (DNA/RNA) and introduction of that material into a host to change its phenotype or product formation.</p><p><b>Bioprocess engineering:</b> maintenance of sterile, controlled conditions so cells or microorganisms can produce a desired product at scale. Temperature, pH, oxygen supply, mixing and nutrient availability matter.</p><p>Recombinant DNA technology joins DNA from different sources to create a DNA molecule with a new combination of sequences.</p>`,exam:"Genetic engineering changes the genetic information; bioprocess engineering enables efficient large-scale production.",check:"Which principle concerns controlled large-scale growth of the engineered host?"},
+  {id:"enzymes",title:"2. Restriction enzymes, palindromes and ligase",lead:"Restriction endonucleases recognise specific DNA sequences and cut DNA; DNA ligase seals compatible DNA fragments together.",body:`<p><b>Restriction endonucleases</b> cut DNA at or near specific recognition sequences. Many commonly used enzymes recognise palindromic DNA sequences: the two strands read the same in the 5′→3′ direction.</p><div class="formula">5′ — GAATTC — 3′<br>3′ — CTTAAG — 5′</div><p><b>Sticky ends</b> result from staggered cuts and leave short single-stranded overhangs. Complementary overhangs can base-pair, helping an insert align with a vector. <b>Blunt ends</b> have no overhang.</p><p><b>DNA ligase</b> forms phosphodiester bonds and seals the sugar-phosphate backbone. Restriction enzymes cut; ligase joins. DNA polymerases synthesise DNA using a template.</p><p>Restriction enzyme names are based on the bacterial source. Example: EcoRI comes from <i>Escherichia coli</i> strain RY13.</p>`,exam:"Endonuclease cuts within a DNA molecule; exonuclease removes nucleotides from ends. Sticky ends are complementary overhangs, not free-floating enzymes.",check:"Which enzyme seals the sugar-phosphate backbone after the insert anneals to the vector?"},
+  {id:"vectors",title:"3. Cloning vectors and pBR322",lead:"A vector carries foreign DNA into a host and enables its replication or expression.",body:`<p>A useful cloning vector generally has:</p><ul><li><b>Origin of replication (ori):</b> where replication begins; helps determine vector copy number.</li><li><b>Selectable marker:</b> helps identify cells that have taken up the vector, commonly an antibiotic-resistance marker.</li><li><b>Cloning site:</b> a unique or limited restriction site where foreign DNA can be inserted.</li><li><b>Small size / suitable copy number:</b> makes manipulation and recovery easier.</li></ul><p><b>pBR322</b> is a classic E. coli plasmid vector with ampicillin-resistance (ampᴿ) and tetracycline-resistance (tetᴿ) markers, ori and rop. Insertion of foreign DNA into a marker gene can disrupt that gene, allowing insertional inactivation to identify recombinants. For example, insertion at the BamHI site within tetᴿ can inactivate tetracycline resistance.</p>`,exam:"Know the role of ori, selectable marker and cloning site. For pBR322, remember ampᴿ and tetᴿ; insertional inactivation can distinguish recombinants.",check:"What does ori control in a cloning vector?"},
+  {id:"isolation-gel",title:"4. DNA isolation, cutting and gel electrophoresis",lead:"DNA must be isolated in sufficiently pure form, cut into fragments and separated before the desired fragment is recovered.",body:`<ol><li><b>Break open cells:</b> lysozyme for bacteria, cellulase for plants, chitinase for fungi.</li><li><b>Remove contaminants:</b> RNase removes RNA; protease removes proteins. Chilled ethanol can precipitate DNA, which can be collected by spooling.</li><li><b>Cut DNA:</b> restriction endonucleases generate fragments with defined ends.</li><li><b>Separate fragments:</b> agarose gel electrophoresis separates DNA mainly by size. Smaller fragments move faster/farther through the gel pores.</li><li><b>Visualise and recover:</b> DNA is negatively charged due to its phosphate backbone and moves towards the anode. Ethidium bromide-stained bands fluoresce under UV; the required band can be cut out and DNA recovered (elution).</li></ol>`,exam:"Lysozyme—bacteria; cellulase—plants; chitinase—fungi. DNA moves to the positive anode. Smaller fragments generally move farther.",check:"Which enzyme removes contaminating RNA from an isolated DNA sample?"},
+  {id:"pcr",title:"5. PCR and DNA amplification",lead:"Polymerase chain reaction makes many copies of a selected DNA region through repeated cycles of temperature changes.",body:`<p>Each ideal PCR cycle has three stages:</p><ol><li><b>Denaturation:</b> heat separates the two DNA strands.</li><li><b>Annealing:</b> primers bind to complementary target sequences as temperature is lowered.</li><li><b>Extension:</b> thermostable DNA polymerase adds nucleotides from the primers to synthesise new strands.</li></ol><p><b>Taq polymerase</b> was isolated from the thermophilic bacterium <i>Thermus aquaticus</i>, so it can withstand repeated high-temperature cycles.</p><div class="formula">Ideal copies after n cycles = 2ⁿ</div><div class="calc"><h4>PCR copy calculator</h4><label>Number of ideal cycles</label><input type="number" id="pcrCycles" min="0" max="30" value="7"><button id="pcrCalc" class="small" style="margin-top:8px">Calculate copies</button><div class="output" id="pcrOutput">2⁷ = 128 copies</div></div>`,exam:"Order = denaturation → annealing → extension. Taq polymerase is thermostable. Ideal doubling assumes 100% efficiency every cycle.",check:"How many ideal copies result from 10 cycles starting with one DNA molecule?"},
+  {id:"host",title:"6. Competent host cells and gene transfer",lead:"Host cells must be able to take up recombinant DNA; several methods are used for different cell types.",body:`<p><b>Chemical method:</b> bacterial cells are treated with chilled calcium chloride to make them competent. Recombinant DNA is incubated with the cells on ice, followed by a brief heat-shock step (classically around 42°C), then cooling.</p><p><b>Other methods:</b> micro-injection directly introduces DNA into the nucleus of an animal cell; biolistics (gene gun) delivers DNA-coated gold or tungsten particles into plant cells; suitable disarmed pathogen vectors can transfer DNA into host cells.</p>`,exam:"CaCl₂ + heat shock is the classic bacterial transformation method. Biolistics is associated with DNA-coated microprojectiles for plant cells.",check:"Which method uses DNA-coated gold or tungsten particles?"},
+  {id:"workflow",title:"7. Recombinant DNA workflow, bioreactor and downstream processing",lead:"The process moves from DNA isolation to a recombinant host, then to large-scale production and purification.",body:`<div class="mapflow"><div class="mapnode"><b>1 · Isolate</b>DNA / gene of interest</div><span class="arrow">→</span><div class="mapnode"><b>2 · Cut</b>DNA + vector</div><span class="arrow">→</span><div class="mapnode"><b>3 · Ligate</b>Recombinant DNA</div><span class="arrow">→</span><div class="mapnode"><b>4 · Transfer</b>Into host cell</div><span class="arrow">→</span><div class="mapnode"><b>5 · Express</b>Grow selected cells</div><span class="arrow">→</span><div class="mapnode"><b>6 · Recover</b>Downstream process</div></div><p><b>Stirred-tank bioreactor:</b> provides mixing and controlled conditions. The agitator mixes contents; a sparger introduces sterile air/oxygen. Temperature, pH, oxygen transfer, foam and nutrient supply may be monitored.</p><p><b>Downstream processing</b> includes separation, purification and formulation of the product, followed by quality control before release.</p>`,exam:"Bioreactor = controlled, large-scale production. Downstream processing = product recovery, purification and formulation, not gene insertion.",check:"Which bioreactor component introduces sterile air into the culture medium?"}
+ ],
+ map:["Isolate DNA","Cut insert + vector","Join with ligase","Transfer to competent host","Select & grow recombinant cells","Bioreactor → product → purification"],
+ quiz:[
+  ["Which enzyme joins the vector and insert DNA?",["Restriction endonuclease","DNA ligase","RNase","Protease"],1,"DNA ligase seals the sugar-phosphate backbone by forming phosphodiester bonds."],
+  ["The origin of replication is needed for:",["Translation","Vector replication","Protein folding","Gel staining"],1,"Ori is the sequence where replication starts and influences copy number."],
+  ["DNA moves towards the anode because it is:",["Positively charged","Negatively charged","Neutral","Hydrophobic"],1,"The phosphate backbone gives DNA an overall negative charge."],
+  ["Correct PCR order:",["Annealing, denaturation, extension","Denaturation, annealing, extension","Extension, ligation, denaturation","Denaturation, extension, ligation"],1,"PCR uses denaturation, primer annealing and polymerase extension."],
+  ["Downstream processing includes:",["Only DNA isolation","Product separation, purification and formulation","Only gene transfer","Only host-cell selection"],1,"Downstream processing handles recovery, purification, formulation and quality control."]
+ ],
+ flash:[["What is a palindromic DNA sequence?","A sequence whose two complementary strands read the same in the 5′→3′ direction."],["What does ori do?","Provides the origin from which vector replication begins."],["Which enzyme removes RNA?","RNase. Protease removes proteins."],["What is Taq polymerase?","A thermostable DNA polymerase from Thermus aquaticus, used in PCR."],["What is downstream processing?","Separation, purification, formulation and quality control of the product after biosynthesis."]]
+},
+applications:{
+ title:"Biotechnology and Its Applications",unit:"Class XII · Unit 9: Biotechnology",subtitle:"How genetic engineering is applied in medicine, agriculture and biosafety.",
+ description:"Connect a biotechnology tool to the real biological problem it solves: pest damage, gene deficiency, protein production, diagnosis or safety assessment.",
+ syllabus:"Human insulin and vaccine production; gene therapy; genetically modified organisms, especially Bt crops; transgenic animals; biosafety issues, biopiracy and patents.",
+ focus:"Bt toxin activation, RNA interference, recombinant insulin, ADA gene therapy, uses of transgenic animals and biopiracy are the central comparison clusters.",
+ topics:[
+  {id:"gm-crops",title:"1. Genetically modified crops and Bt toxin",lead:"Genetic modification can introduce a useful trait, such as insect resistance, into a crop plant.",body:`<p><b>Bt</b> refers to <i>Bacillus thuringiensis</i>, a bacterium that produces insecticidal crystal proteins. These proteins are produced as inactive protoxins. When a susceptible insect ingests them, the alkaline environment of its gut helps solubilise and activate the toxin.</p><p>The active toxin binds to receptors on midgut epithelial cells, forms pores in the cell membrane, causes cell swelling and lysis, and kills the insect.</p><p><b>cry genes:</b> different cry gene products target different insect groups. NCERT associates <b>cryIAc and cryIIAb</b> with cotton bollworms, and <b>cryIAb</b> with corn borer.</p>`,exam:"Bt protoxin is inactive in the bacterium. Activation occurs in the alkaline insect gut. The target is the insect midgut epithelium, not the plant's cells.",check:"Why does Bt toxin become active in the insect gut?"},
+  {id:"rnai",title:"2. RNA interference and nematode resistance",lead:"RNA interference silences a chosen gene by using RNA complementary to the target messenger RNA.",body:`<p>In the NCERT example, tobacco plants are protected against the root-knot nematode <i>Meloidogyne incognita</i>. A DNA sequence is introduced into the plant in a way that leads to production of both sense and antisense RNA. These pair to form double-stranded RNA (dsRNA).</p><p>When the nematode feeds on the plant, the dsRNA triggers RNA interference. Small interfering RNAs guide a silencing complex to complementary nematode mRNA, leading to its degradation and preventing translation of the targeted message.</p><p><b>Core principle:</b> sequence-specific gene silencing through complementary RNA.</p>`,exam:"RNAi is post-transcriptional gene silencing. The trigger is double-stranded RNA complementary to the target mRNA.",check:"What kind of RNA triggers RNA interference in this example?"},
+  {id:"insulin",title:"3. Recombinant human insulin",lead:"Recombinant DNA technology allows human insulin chains to be produced using engineered microorganisms.",body:`<p>Human insulin is initially synthesised as <b>proinsulin</b>, which includes an extra connecting segment called the C-peptide. Mature insulin consists of A and B polypeptide chains joined by disulfide bonds; the C-peptide is removed during processing.</p><p>In the early recombinant method described in NCERT, DNA sequences for the A and B chains were expressed separately in <i>Escherichia coli</i>. The chains were isolated and joined chemically through disulfide bonds to form functional insulin.</p><p>The important principle is that a human protein can be produced by a genetically engineered microbial host, then recovered and purified for use.</p>`,exam:"Insulin = A and B chains linked by disulfide bonds. Proinsulin contains C-peptide; mature insulin does not.",check:"Which peptide is removed during conversion of proinsulin to mature insulin?"},
+  {id:"gene-therapy",title:"4. Gene therapy: ADA deficiency example",lead:"Gene therapy aims to treat a disease by introducing a functional gene or correcting gene activity in relevant cells.",body:`<p><b>Adenosine deaminase (ADA) deficiency</b> is an inherited disorder that can severely impair immune function. The NCERT example describes taking lymphocytes from the patient, growing them outside the body, introducing a functional ADA cDNA using a suitable vector, and returning the modified cells to the patient.</p><p>Because mature lymphocytes are not immortal and are eventually replaced, repeated infusions may be needed. A long-lived stem-cell approach can potentially provide a more durable correction when the functional gene is introduced into appropriate cells.</p><p>Gene therapy is different from simply administering the missing enzyme: it aims to change gene function in the patient's cells.</p>`,exam:"ADA deficiency is the standard NCERT gene-therapy example. Modified lymphocytes may need repeated infusions because they are not long-lived stem cells.",check:"Why may ex-vivo modified lymphocytes need repeated infusion?"},
+  {id:"transgenic-animals",title:"5. Transgenic animals and their uses",lead:"Transgenic animals carry and express an introduced gene; they are useful as research models and as biological production systems.",body:`<p>Important uses include:</p><ul><li><b>Normal physiology and development:</b> study how genes regulate growth and normal body functions.</li><li><b>Disease models:</b> study how genes contribute to disease and test possible treatments.</li><li><b>Biological products:</b> produce useful human proteins in milk or other tissues. NCERT's example Rosie was a transgenic cow whose milk contained human alpha-lactalbumin.</li><li><b>Vaccine safety:</b> test the safety of candidate vaccines before human use.</li><li><b>Chemical safety:</b> assess toxicity or safety of chemicals.</li></ul><p>Transgenic animals are research and production tools; they do not replace all human clinical trials or routine quality controls.</p>`,exam:"Memorise the five listed uses. Rosie → human alpha-lactalbumin in milk. Distinguish vaccine safety testing from vaccine manufacture.",check:"What human protein was present in the milk of transgenic cow Rosie?"},
+  {id:"diagnostics-vaccines",title:"6. Recombinant vaccines and molecular diagnosis",lead:"Biotechnology can produce antigens and detect pathogens or genetic material with high sensitivity.",body:`<p><b>Recombinant vaccine production:</b> a gene coding for an antigen is cloned and expressed in a suitable host. The antigen is purified and formulated so the immune system can recognise it without exposure to the full disease-causing organism. Recombinant hepatitis B surface antigen is a well-known example.</p><p><b>PCR:</b> amplifies selected nucleic-acid sequences, so very small amounts of pathogen genetic material can be detected.</p><p><b>ELISA:</b> uses antigen–antibody specificity, often with an enzyme-linked detection system, to detect an antigen or antibody.</p>`,exam:"PCR = nucleic-acid amplification. ELISA = antigen–antibody interaction. Do not swap their basic principles.",check:"Which diagnostic method is based on antigen–antibody interaction?"},
+  {id:"biosafety",title:"7. Biosafety, biopiracy and patents",lead:"Biotechnology applications require evaluation of environmental, health, ownership and benefit-sharing questions.",body:`<p><b>Biosafety:</b> assessment and management of possible risks associated with genetically modified organisms and their products. In India, GEAC is the relevant national regulatory body; its current official expansion is Genetic Engineering Appraisal Committee.</p><p><b>Biopiracy:</b> unauthorised or inequitable commercial use of biological resources and associated traditional knowledge without appropriate permission and benefit-sharing. NCERT discusses disputes involving traditional knowledge and biological resources such as neem, turmeric and basmati rice.</p><p><b>Patents:</b> legal rights over qualifying inventions. In biological contexts, debates include who owns an innovation, how traditional knowledge is protected and whether benefits are shared fairly with communities that contributed the knowledge or conserved the resource.</p>`,exam:"Biopiracy is about exploitation without fair authorisation/benefit-sharing. It is not the same as biofortification or bioremediation.",check:"What makes a case an example of biopiracy rather than ordinary research?"},
+ ],
+ map:["Identify useful gene / trait","Construct recombinant DNA","Transfer / express in host","Product or trait appears","Test efficacy & safety","Biosafety / access / benefit-sharing"],
+ quiz:[
+  ["Bt protoxin is activated mainly in the:",["Acidic plant vacuole","Alkaline insect gut","Human blood","Soil water"],1,"The alkaline gut environment solubilises and activates the protoxin."],
+  ["RNA interference uses which trigger in the NCERT nematode example?",["Double-stranded RNA","A short protein","Single amino acid","Cellulose"],0,"Double-stranded RNA complementary to target mRNA triggers gene silencing."],
+  ["Mature human insulin consists of:",["A, B and C peptides","A and B chains joined by disulfide bonds","Only one chain","A DNA strand and a peptide"],1,"Mature insulin consists of A and B chains; C-peptide is removed from proinsulin."],
+  ["ADA gene therapy is associated with deficiency of:",["A digestive enzyme in the stomach","Adenosine deaminase","Insulin receptor","Haemoglobin"],1,"ADA deficiency is the well-known NCERT gene-therapy example."],
+  ["ELISA is based on:",["DNA ligation","Antigen–antibody interaction","Cellulose digestion","Chromosome crossing-over"],1,"ELISA uses the specificity of antigen–antibody interactions."]
+ ],
+ flash:[["How does Bt toxin kill susceptible insects?","It is activated in the alkaline gut, binds midgut cells, forms pores and causes cell lysis."],["What is the core principle of RNAi?","Sequence-specific silencing of target mRNA using complementary double-stranded RNA."],["What is removed from proinsulin?","The C-peptide; mature insulin has A and B chains linked by disulfide bonds."],["Why can ADA gene therapy require repeated lymphocyte infusions?","Mature lymphocytes are not immortal and are eventually replaced."],["Define biopiracy.","Unauthorised or inequitable use of biological resources or traditional knowledge without fair permission and benefit-sharing."]]
+}
+};
+
+const MODEL_INFO = {
+ evolution:{title:"Evolutionary branching",caption:"Common ancestry → divergent lineages",labels:[["ancestor","A shared ancestral population is the branching point. Descendant populations inherit variation from it."],["branch","Branches represent lineages becoming genetically and reproductively distinct over generations."],["selection","Different environments favour different heritable variants. The tree is a conceptual model, not a ladder."]]},
+ plant:{title:"Seedling development",caption:"Radicle, shoot and growing tissues",labels:[["seed","The seed contains an embryo and stored reserves. Imbibition starts metabolic reactivation."],["shoot","The plumule develops into the shoot system; growth depends on cell division and elongation."],["root","The radicle develops into the primary root and helps establish water and mineral uptake."]]},
+ respiration:{title:"Mitochondrion",caption:"Inner membrane folds contain the ETS",labels:[["outer","The outer membrane encloses the organelle."],["cristae","The folded inner membrane provides a large surface for electron carriers and ATP synthase."],["matrix","The matrix contains enzymes for pyruvate oxidation and the TCA cycle."]]},
+ principles:{title:"DNA and cloning vector",caption:"DNA insert + plasmid vector → recombinant DNA",labels:[["helix","The DNA double helix carries the gene sequence of interest."],["plasmid","A plasmid can act as a vector and carries ori, selectable markers and a cloning site."],["join","Restriction enzymes cut DNA; complementary ends align; ligase seals the DNA backbone."]]},
+ applications:{title:"Bt crop mechanism",caption:"Bt protein acts on susceptible insect midgut cells",labels:[["protein","The plant expresses a Bt cry gene and produces the relevant insecticidal protein."],["gut","In a susceptible insect, the alkaline gut helps activate the protoxin."],["pore","The active toxin forms pores in midgut epithelial cells, causing cell lysis."]]}
+};
+
+function modelHTML(type){
+ if(type==="evolution")return `<div class="tree-trunk"></div><div class="tree-branch" style="left:92px;top:45px;height:72px;transform:rotate(-45deg)"></div><div class="tree-branch" style="left:96px;top:55px;height:78px;transform:rotate(43deg)"></div><div class="tree-branch" style="left:95px;top:88px;height:57px;transform:rotate(-60deg)"></div><div class="tree-branch" style="left:97px;top:98px;height:55px;transform:rotate(60deg)"></div><div class="sphere" style="width:28px;height:28px;left:78px;top:10px;background:#d6b478"></div><div class="sphere" style="width:26px;height:26px;left:27px;top:47px;background:#71c3ae"></div><div class="sphere" style="width:26px;height:26px;left:145px;top:49px;background:#a8a2ef"></div><div class="sphere" style="width:23px;height:23px;left:9px;top:124px;background:#e09a76"></div><div class="sphere" style="width:23px;height:23px;left:157px;top:126px;background:#e5c46f"></div><div class="label3d" style="left:62px;top:0">ancestor</div><div class="label3d" style="left:0;top:174px">lineages</div>`;
+ if(type==="plant")return `<div class="seedcoat"></div><div class="shoot3d"></div><div class="leaf3d" style="left:59px;top:24px"></div><div class="leaf3d" style="left:95px;top:43px;transform:scaleX(-1) rotate(-25deg)"></div><div class="root3d" style="left:94px;top:126px;height:48px;transform:rotate(4deg)"></div><div class="root3d" style="left:96px;top:139px;height:34px;transform:rotate(30deg)"></div><div class="root3d" style="left:91px;top:142px;height:31px;transform:rotate(-27deg)"></div><div class="label3d" style="left:115px;top:5px">plumule</div><div class="label3d" style="left:8px;top:142px">radicle</div>`;
+ if(type==="respiration")return `<div class="mito-outer"></div><div class="mito-inner"></div><div class="crista" style="left:56px;top:57px"></div><div class="crista" style="left:86px;top:76px;transform:rotate(-12deg)"></div><div class="crista" style="left:65px;top:96px;transform:rotate(15deg)"></div><div class="label3d" style="left:3px;top:14px">outer membrane</div><div class="label3d" style="right:-12px;top:143px">matrix</div>`;
+ if(type==="principles")return `<div class="helix-rail"></div>${Array.from({length:9},(_,i)=>`<div class="basepair" style="top:${i*18}px;transform:rotateY(${i%2?25:-25}deg) rotateZ(${i%2?14:-14}deg)"></div>`).join("")}<div class="plasmid-ring"></div><div class="label3d" style="left:63px;top:-3px">DNA</div><div class="label3d" style="left:118px;bottom:-4px">plasmid</div>`;
+ return `<div class="plant-stem"></div><div class="leaf3d" style="left:55px;top:42px;transform:rotate(-28deg)"></div><div class="leaf3d" style="left:101px;top:66px;transform:scaleX(-1) rotate(-25deg)"></div><div class="leaf3d" style="left:57px;top:91px;transform:rotate(-27deg)"></div><div class="boll" style="left:54px;top:116px"></div><div class="boll" style="left:107px;top:124px"></div><div class="pore-membrane"></div><div class="pore-channel"></div><div class="label3d" style="left:20px;top:10px">Bt crop</div><div class="label3d" style="left:108px;top:165px">pore</div>`;
+}
+let currentChapter="evolution",currentView="learn",quizIndex=0,quizAnswered={},
+ flashIndex=0,showFlash=false,revisionChapter="evolution",modelRotation={x:-14,y:-24},dragging=null,searchTerm="";
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function notify(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1300);}
+function completed(){try{return JSON.parse(localStorage.getItem("neetLabDone")||"{}")}catch(e){return {}}}
+function saveDone(obj){localStorage.setItem("neetLabDone",JSON.stringify(obj));updateProgress();}
+function chapterDone(id){let d=completed()[id]||{};return Object.values(d).filter(Boolean).length;}
+function updateProgress(){
+ let d=completed(),total=0,done=0;
+ Object.keys(CHAPTERS).forEach(k=>{total+=CHAPTERS[k].topics.length;done+=chapterDone(k);});
+ let pct=Math.round(done/total*100);$("progressText").textContent=pct+"%";$("globalProgress").style.width=pct+"%";
+ $("chapterPct").textContent=Math.round(chapterDone(currentChapter)/CHAPTERS[currentChapter].topics.length*100)+"%";
+ $("chapterDone").textContent=chapterDone(currentChapter)+" / "+CHAPTERS[currentChapter].topics.length+" sections";
+ $("chapterProgress").style.width=$("chapterPct").textContent;
+ $("chapterCount").textContent=chapterDone(currentChapter)+" / "+CHAPTERS[currentChapter].topics.length+" done";
+}
+function renderChapter(id){
+ currentChapter=id;let c=CHAPTERS[id];
+ document.querySelectorAll(".chapter-nav").forEach(b=>b.classList.toggle("active",b.dataset.ch===id));
+ $("chapterHeader").innerHTML=`<div class="kicker">${escapeHTML(c.unit)}</div><h2>${escapeHTML(c.title)}</h2><p>${escapeHTML(c.subtitle)}</p><div class="chapter-meta"><span class="pill good">NEET scope</span><span class="pill">${c.topics.length} topic blocks</span><span class="pill">NCERT-first explanation</span></div><div class="callout"><strong>Chapter map:</strong> ${escapeHTML(c.description)}</div><div class="callout warning"><strong>Published syllabus coverage:</strong> ${escapeHTML(c.syllabus)}</div>`;
+ let d=completed()[id]||{};
+ $("lessonList").innerHTML=c.topics.map((t,i)=>`<article class="panel topic lesson" id="${id}-${t.id}" data-search="${escapeHTML((t.title+" "+t.lead+" "+t.body+" "+t.exam).replace(/<[^>]*>/g," ").toLowerCase())}"><div class="topic-head"><div><div class="kicker">Topic ${String(i+1).padStart(2,"0")}</div><h3>${escapeHTML(t.title)}</h3></div><span class="pill">${i+1}/${c.topics.length}</span></div><div class="lead">${t.lead}</div><div class="lesson-body">${t.body}</div><div class="exam-note"><b>NEET checkpoint:</b> ${escapeHTML(t.exam)}</div><div class="checkrow"><input type="checkbox" class="donecheck" data-id="${t.id}" ${d[t.id]?"checked":""}><label>Mark this topic as revised</label><span style="margin-left:auto;color:#7c93a4">${escapeHTML(t.check)}</span></div></article>`).join("");
+ $("focusBox").textContent=c.focus;
+ renderModel(id);renderChecklist();updateProgress();applySearch();
+}
+function renderChecklist(){
+ let c=CHAPTERS[currentChapter],d=completed()[currentChapter]||{};
+ $("chapterChecks").innerHTML=c.topics.map((t,i)=>`<label><input type="checkbox" data-id="${t.id}" ${d[t.id]?"checked":""}><span>${escapeHTML(t.title.replace(/^\d+\.\s*/,""))}</span></label>`).join("");
+ $("chapterChecks").querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>setDone(inp.dataset.id,inp.checked)));
+ document.querySelectorAll(".donecheck").forEach(inp=>inp.addEventListener("change",()=>setDone(inp.dataset.id,inp.checked)));
+}
+function setDone(id,checked){let d=completed();d[currentChapter]=d[currentChapter]||{};d[currentChapter][id]=checked;saveDone(d);renderChecklist();document.querySelectorAll(`.donecheck[data-id="${id}"]`).forEach(x=>x.checked=checked);}
+function renderModel(id){
+ let m=MODEL_INFO[id];$("modelTitle").textContent=m.title;$("modelCaption").textContent=m.caption;
+ $("model3d").innerHTML=modelHTML(id);modelRotation={x:-14,y:-24};applyRotation();
+ $("hotspots").innerHTML=m.labels.map(x=>`<button data-label="${x[0]}">${x[0]}</button>`).join("");
+ $("hotspots").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{$("modelInfo").textContent=m.labels.find(x=>x[0]===b.dataset.label)[1];}));
+ $("modelInfo").textContent=m.labels[0][1];
+}
+function applyRotation(){$("model3d").style.transform=`rotateX(${modelRotation.x}deg) rotateY(${modelRotation.y}deg)`;}
+$("rotateLeft").onclick=()=>{modelRotation.y-=35;applyRotation()};
+$("rotateRight").onclick=()=>{modelRotation.y+=35;applyRotation()};
+$("resetModel").onclick=()=>{modelRotation={x:-14,y:-24};applyRotation()};
+$("modelStage").addEventListener("pointerdown",e=>{dragging={x:e.clientX,y:e.clientY,rx:modelRotation.x,ry:modelRotation.y};$("modelStage").setPointerCapture(e.pointerId);});
+$("modelStage").addEventListener("pointermove",e=>{if(!dragging)return;modelRotation.y=dragging.ry+(e.clientX-dragging.x)*.7;modelRotation.x=dragging.rx-(e.clientY-dragging.y)*.5;applyRotation();});
+$("modelStage").addEventListener("pointerup",()=>dragging=null);$("modelStage").addEventListener("pointercancel",()=>dragging=null);
+function applySearch(){
+ let visible=0;
+ document.querySelectorAll(".lesson").forEach(el=>{let show=!searchTerm||el.dataset.search.includes(searchTerm);el.classList.toggle("hidden",!show);if(show)visible++;});
+ if(searchTerm){$("lessonList").insertAdjacentHTML("afterbegin",`<div class="callout" id="searchNotice">Showing ${visible} matching topic(s) in this chapter. Clear search to restore all topics.</div>`);}else{let n=$("searchNotice");if(n)n.remove();}
+}
+$("globalSearch").addEventListener("input",e=>{searchTerm=e.target.value.trim().toLowerCase();applySearch();});
+$("clearSearch").onclick=()=>{$("globalSearch").value="";searchTerm="";applySearch();};
+document.querySelectorAll(".chapter-nav").forEach(b=>b.addEventListener("click",()=>{renderChapter(b.dataset.ch);setView("learn");}));
+function setView(v){
+ currentView=v;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ $("learnView").classList.toggle("hidden",v!=="learn");$("mapView").classList.toggle("hidden",v!=="map");$("quizView").classList.toggle("hidden",v!=="quiz");$("recallView").classList.toggle("hidden",v!=="recall");
+ if(v==="map")renderMap();if(v==="quiz")renderQuiz();if(v==="recall")renderRecall();
+}
+document.querySelectorAll("#viewTabs .tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+function renderMap(){
+ let c=CHAPTERS[currentChapter];$("mapView").innerHTML=`<div class="kicker">Concept sequence</div><h3>${escapeHTML(c.title)} · mechanism map</h3><p class="muted">Read from left to right. Each node is a step or concept that leads into the next.</p><div class="mapflow">${c.map.map((x,i)=>`${i?'<span class="arrow">→</span>':''}<div class="mapnode"><b>${String(i+1).padStart(2,"0")}</b>${escapeHTML(x)}</div>`).join("")}</div><div class="grid2" style="margin-top:12px"><div class="mini"><h4>What to explain aloud</h4><p>${escapeHTML(c.description)}</p></div><div class="mini"><h4>Common exam trap</h4><p>${escapeHTML(c.focus)}</p></div></div><div class="callout"><strong>Active recall:</strong> Close this map and reproduce the sequence on paper. Add one example to every node.</div>`;
+}
+function renderQuiz(){
+ let c=CHAPTERS[currentChapter],q=c.quiz,chosen=quizAnswered[currentChapter]||{};
+ if(quizIndex>=q.length)quizIndex=0;
+ let item=q[quizIndex],selected=chosen[quizIndex];
+ $("quizView").innerHTML=`<div class="kicker">Quick check · ${escapeHTML(c.title)}</div><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3>Question ${quizIndex+1} of ${q.length}</h3><span class="pill">${Object.keys(chosen).length} answered</span></div><div class="progress" style="margin:10px 0"><i style="width:${(quizIndex+1)/q.length*100}%"></i></div><div class="quiz-q">${escapeHTML(item[0])}</div><div class="quiz-options">${item[1].map((o,i)=>`<button class="quiz-option ${selected!==undefined&&i===item[2]?"correct":selected===i&&selected!==item[2]?"wrong":""}" data-option="${i}" ${selected!==undefined?"disabled":""}>${"ABCD"[i]}. ${escapeHTML(o)}</button>`).join("")}</div><div id="quizFeedback" class="feedback ${selected===undefined?"hidden":""}">${selected===undefined?"":(selected===item[2]?"Correct. ":"Not quite. ")+escapeHTML(item[3])}</div><div class="model-controls" style="margin-top:15px"><button id="quizPrev" ${quizIndex===0?"disabled":""}>← Previous</button><button id="quizNext" class="primary">${quizIndex===q.length-1?"Finish":"Next question →"}</button><button id="quizReset" class="ghost">Reset chapter quiz</button></div>`;
+ $("quizView").querySelectorAll("[data-option]").forEach(b=>b.addEventListener("click",()=>{let ix=Number(b.dataset.option);quizAnswered[currentChapter]=quizAnswered[currentChapter]||{};quizAnswered[currentChapter][quizIndex]=ix;renderQuiz();}));
+ $("quizPrev").onclick=()=>{quizIndex=Math.max(0,quizIndex-1);renderQuiz()};
+ $("quizNext").onclick=()=>{if(quizIndex<q.length-1){quizIndex++;renderQuiz()}else{let score=q.filter((v,i)=>quizAnswered[currentChapter]?.[i]===v[2]).length;$("quizView").insertAdjacentHTML("beforeend",`<div class="callout"><strong>Chapter score: ${score}/${q.length}</strong> · Revisit any explanation you missed, then reset and try again.</div>`)}};
+ $("quizReset").onclick=()=>{delete quizAnswered[currentChapter];quizIndex=0;renderQuiz()};
+}
+function renderRecall(){
+ let cards=CHAPTERS[currentChapter].flash;
+ $("recallView").innerHTML=`<div class="kicker">Recall drill</div><h3>${escapeHTML(CHAPTERS[currentChapter].title)}</h3><p class="muted">Try to answer before revealing the answer. These are short prompts, not full notes.</p><div class="flashcard" id="chapterFlash" tabindex="0"><div><div class="front" id="cfFront">${escapeHTML(cards[0][0])}</div><div class="back hidden" id="cfBack">${escapeHTML(cards[0][1])}</div><div class="muted" style="font-size:10px;margin-top:10px">Tap to reveal / hide</div></div></div><div class="model-controls"><button id="cfPrev">← Prev</button><span class="pill" id="cfCount">1 / ${cards.length}</span><button id="cfNext">Next →</button></div>`;
+ let pos=0,shown=false;const update=()=>{$("cfFront").textContent=cards[pos][0];$("cfBack").textContent=cards[pos][1];$("cfBack").classList.toggle("hidden",!shown);$("cfCount").textContent=(pos+1)+" / "+cards.length;};
+ $("chapterFlash").onclick=()=>{shown=!shown;$("cfBack").classList.toggle("hidden",!shown)};
+ $("cfPrev").onclick=()=>{pos=(pos+cards.length-1)%cards.length;shown=false;update()};
+ $("cfNext").onclick=()=>{pos=(pos+1)%cards.length;shown=false;update()};
+}
+function renderRevisionTabs(){
+ $("revisionTabs").innerHTML=Object.keys(CHAPTERS).map(k=>`<button class="tab ${revisionChapter===k?"active":""}" data-rev="${k}">${escapeHTML(CHAPTERS[k].title)}</button>`).join("");
+ $("revisionTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{revisionChapter=b.dataset.rev;renderRevisionTabs();});
+ let c=CHAPTERS[revisionChapter];
+ $("revisionMap").innerHTML=`<div class="mapflow">${c.map.map((x,i)=>`${i?'<span class="arrow">→</span>':''}<div class="mapnode"><b>${String(i+1).padStart(2,"0")}</b>${escapeHTML(x)}</div>`).join("")}</div><div class="callout"><strong>60-second recall:</strong> ${escapeHTML(c.focus)}</div><button class="small" id="openRev">Open full chapter</button>`;
+ $("openRev").onclick=()=>{renderChapter(revisionChapter);setView("learn");window.scrollTo({top:0,behavior:"smooth"})};
+}
+let globalFlash=[];
+Object.entries(CHAPTERS).forEach(([k,c])=>c.flash.forEach(x=>globalFlash.push([c.title,x[0],x[1]])));
+function renderGlobalFlash(){
+ let f=globalFlash[flashIndex];$("flashChapter").textContent=f[0];$("flashFront").textContent=f[1];$("flashBack").textContent=f[2];$("flashBack").classList.toggle("hidden",!showFlash);$("flashCount").textContent=(flashIndex+1)+" / "+globalFlash.length;
+}
+$("flashcard").onclick=()=>{showFlash=!showFlash;$("flashBack").classList.toggle("hidden",!showFlash)};
+$("flashcard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("flashcard").click()}};
+$("prevFlash").onclick=()=>{flashIndex=(flashIndex+globalFlash.length-1)%globalFlash.length;showFlash=false;renderGlobalFlash()};
+$("nextFlash").onclick=()=>{flashIndex=(flashIndex+1)%globalFlash.length;showFlash=false;renderGlobalFlash()};
+$("shuffleFlash").onclick=()=>{flashIndex=Math.floor(Math.random()*globalFlash.length);showFlash=false;renderGlobalFlash()};
+$("hwCalc")?.addEventListener("click",()=>{
+ let q2=Number($("hwInput").value);
+ if(!Number.isFinite(q2)||q2<0||q2>1){$("hwOutput").textContent="Enter a value from 0 to 1.";return}
+ let q=Math.sqrt(q2),p=1-q;
+ $("hwOutput").textContent=`p = ${p.toFixed(4)} · q = ${q.toFixed(4)} · AA = ${(p*p).toFixed(4)} · Aa = ${(2*p*q).toFixed(4)} · aa = ${q2.toFixed(4)}`;
+});
+document.addEventListener("click",e=>{
+ if(e.target.id==="rqCalc"){let a=Number($("rqCO2").value),b=Number($("rqO2").value);if(b<=0||a<0){$("rqOutput").textContent="Enter non-negative CO₂ and positive O₂.";return}let r=a/b;let desc=r>1?"above 1 · often associated with organic acids":Math.abs(r-1)<.015?"about 1 · typical of carbohydrate":"below 1 · typical of fats";$("rqOutput").textContent=`RQ = ${r.toFixed(3)} · ${desc}`;}
+ if(e.target.id==="pcrCalc"){let n=Number($("pcrCycles").value);if(!Number.isInteger(n)||n<0||n>30){$("pcrOutput").textContent="Enter a whole number from 0 to 30.";return}let v=2n**BigInt(n);$("pcrOutput").textContent=`2^${n} = ${v.toString()} ideal copies`;}
+});
+renderChapter("evolution");renderRevisionTabs();renderGlobalFlash();updateProgress();
+</script>
+</body>
+</html>
