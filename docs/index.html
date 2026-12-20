@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="NEET Biology study hub with chapter guides and interactive mock tests.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>NEET Biology Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#111923;--line:#293746;--text:#eef4fa;--muted:#9cacbc;--cyan:#8cdeea;--blue:#9bbcff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{height:62px;flex:0 0 62px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line);background:#0c121a}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#b5eced,#90b4ef);display:grid;place-items:center;color:#10202b;font-weight:950;font-size:17px;box-shadow:0 5px 18px #70c8d522}
+.brand strong{display:block;font-size:14px;letter-spacing:.01em}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:1px}
+.actions{display:flex;align-items:center;gap:8px}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#17222e;color:var(--text);font-weight:700;font-size:11px}button:hover{border-color:#628b9b}button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#install{background:linear-gradient(135deg,#b5eced,#90b4ef);color:#0a1720;border:0}#install[hidden]{display:none}
+nav{height:59px;flex:0 0 59px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:7px 12px;background:#0c121a;border-bottom:1px solid var(--line)}
+.navbtn{border:1px solid transparent;background:transparent;border-radius:12px;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;gap:9px}
+.navbtn .ico{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#1a2835;font-size:14px}
+.navbtn.active{color:#fff;background:#1b2c3b;border-color:#405a6b}.navbtn.active .ico{background:#2b4858;color:var(--cyan)}
+main{position:relative;flex:1;min-height:0;background:#080b10}
+iframe{display:block;border:0;width:100%;height:100%;background:#080b10}
+#loading{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#080b10;color:var(--muted);font-size:12px;pointer-events:none;transition:opacity .2s}
+#loading.off{opacity:0}
+@media(max-width:520px){header{height:56px;flex-basis:56px;padding:0 11px}.brand strong{font-size:12px}.brand small{font-size:9px}.logo{width:31px;height:31px}.actions button{padding:7px 9px;font-size:10px}nav{height:55px;flex-basis:55px;padding:6px 9px}.navbtn{font-size:11px;gap:6px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">N</div><div><strong>NEET Biology Hub</strong><small>Study workspace</small></div></div>
+ <div class="actions"><button id="install" hidden>＋ Install app</button></div>
+</header>
+<nav aria-label="Study sections">
+ <button class="navbtn active" data-page="guide.html"><span class="ico">📚</span>Chapter Guides</button>
+ <button class="navbtn" data-page="mock.html"><span class="ico">✍</span>Question Papers &amp; Mock Tests</button>
+</nav>
+<main>
+ <div id="loading">Opening your study workspace…</div>
+ <iframe id="content" title="NEET Biology study content" src="./guide.html" allow="fullscreen"></iframe>
+</main>
+<script>
+(function(){
+ var frame=document.getElementById("content"),loader=document.getElementById("loading");
+ var buttons=Array.prototype.slice.call(document.querySelectorAll(".navbtn"));
+ var loaded={"guide.html":true,"mock.html":false},current="guide.html";
+ function show(page){
+  if(page===current && loaded[page])return;
+  current=page;
+  buttons.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===page)});
+  loader.classList.remove("off");
+  if(!loaded[page]){frame.src="./"+page;loaded[page]=true}
+  else {frame.contentWindow.location.reload()}
+ }
+ buttons.forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-page"))})});
+ frame.addEventListener("load",function(){loader.classList.add("off")});
+ window.addEventListener("beforeinstallprompt",function(event){
+  event.preventDefault();window.__installPrompt=event;document.getElementById("install").hidden=false;
+ });
+ document.getElementById("install").addEventListener("click",async function(){
+  var prompt=window.__installPrompt;if(!prompt)return;
+  prompt.prompt();await prompt.userChoice;window.__installPrompt=null;document.getElementById("install").hidden=true;
+ });
+ if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.log("Offline cache setup unavailable",e)})})}
+})();
+</script>
+</body>
+</html>
