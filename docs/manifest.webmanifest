@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "NEET Biology Hub",
+  "short_name": "NEET Biology",
+  "description": "Chapter guides and interactive NEET Biology mock tests.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b10",
+  "theme_color": "#080b10",
+  "categories": ["education", "study"],
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
