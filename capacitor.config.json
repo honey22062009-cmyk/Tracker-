@@ -1,0 +1,8 @@
+{
+  "appId": "com.honey.neetbiologyhub",
+  "appName": "NEET Biology Hub",
+  "webDir": "docs",
+  "server": {
+    "androidScheme": "https"
+  }
+}
